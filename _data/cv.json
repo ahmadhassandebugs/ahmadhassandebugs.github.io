@@ -1,0 +1,266 @@
+{
+  "basics": {
+    "name": "Ahmad Hassan",
+    "headline": "Senior Software Engineer @ ByteDance · Ph.D. in Computer Engineering",
+    "email": "ahmadhassansandhu@gmail.com",
+    "website": "https://ahmadhassandebugs.github.io",
+    "website_label": "ahmadhassandebugs.github.io",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/ahmadhassandebugs/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ahmadhassandebugs"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=2y0cZ1wAAAAJ"
+      }
+    ],
+    "summary": "Strong technical depth across applied ML, backend infrastructure, and end-to-end system optimization spanning the network stack and ML systems. I combine hands-on problem solving with cross-functional execution—working alongside policy, legal, data science, data engineering, and quality assurance teams to turn abstract policies into reliable, operational production systems."
+  },
+  "experience": [
+    {
+      "role": "Senior Software Engineer, AI Governance",
+      "organization": "ByteDance",
+      "dates": "May 2026 – Present",
+      "bullets": [
+        "Build algorithms and scalable infrastructure for offline evaluation and online alignment of large vision, language, and multimodal models across political bias, fairness, and copyright risks.",
+        "Own end-to-end execution across ML algorithms (evaluation, alignment) and backend infrastructure (offline pipelines and online services), turning evolving governance requirements into deployed systems."
+      ]
+    },
+    {
+      "role": "Research Intern, SMI Lab",
+      "organization": "Samsung Research America",
+      "dates": "Summer 2025",
+      "bullets": [
+        "Designed prediction-based adaptive RRM measurement relaxation mechanisms for 5G UE power saving; work led to a patent filing and Best Intern Poster Runner-up."
+      ]
+    },
+    {
+      "role": "Graduate Research Assistant",
+      "organization": "USC (IMMERSE Lab) & University of Minnesota",
+      "dates": "2021 – 2026",
+      "bullets": [
+        "Designed, implemented, and evaluated cross-layer systems combining applied ML, latency/performance optimization, and large-scale real-world measurements across 5G/xG, LEO satellite, and mobile multimedia stacks (e.g., OPCM, Wixor).",
+        "Published 12 peer-reviewed papers at ACM SIGCOMM, CoNEXT, USENIX NSDI, WWW, ACM MMSys, IEEE INFOCOM, and HotMobile; earned three conference awards, USC ECE Best Research Assistant Award, and Viterbi Best Dissertation Award Finalist."
+      ]
+    },
+    {
+      "role": "Associate Research Intern, NDSL",
+      "organization": "Hewlett Packard Labs",
+      "dates": "2023 – 2024",
+      "bullets": [
+        "Built Wixor, a proactive dynamic 5G TDD scheduling and TCP-smoothing system for latency-sensitive uplink workloads (video analytics, edge perception, live video) integrated with srsRAN; patent filed, ACM CoNEXT 2024 Best Paper Runner-up."
+      ]
+    }
+  ],
+  "earlier_experience": [
+    {
+      "role": "Data Analyst, AI Production",
+      "organization": "Afiniti Software Solutions",
+      "dates": "2020"
+    },
+    {
+      "role": "Research Assistant, Zong 4G Lab",
+      "organization": "LUMS",
+      "dates": "2019 – 2020"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Applied ML & AI Governance",
+      "items": "Offline evaluation & online alignment for LLMs, VLMs, and multimodal models; inference serving & model optimization; PyTorch, TensorFlow; LLM/RAG pipelines; time-series & RL modeling."
+    },
+    {
+      "group": "Backend & System Optimization",
+      "items": "End-to-end system optimization (network stack, distributed backends, ML systems); C/C++, Python; Linux kernel, eBPF/DPDK; distributed systems, traffic shaping; Docker/Kubernetes; virtualization (QEMU/KVM, SEV-SNP/TDX); Perf/Perfetto."
+    },
+    {
+      "group": "Networking, Wireless & Multimedia",
+      "items": "4G/5G RAN/Core, O-RAN RIC, srsRAN, LEO satellite networks, QUIC/TCP transport, WebRTC/FFmpeg, 802.11, Android, ns-3."
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Southern California",
+      "degree": "Ph.D. in Computer Engineering",
+      "dates": "2023 – 2026",
+      "gpa": "GPA: 4.0/4.0",
+      "detail": "Thesis: Towards Performance-aware Cellular Networking via Cross-layer Optimizations (Advisor: Prof. Feng Qian)",
+      "thesis_url": "/assets/pdf/thesis_ahmad_public.pdf"
+    },
+    {
+      "institution": "University of Minnesota – Twin Cities",
+      "degree": "M.S. in Computer Science",
+      "dates": "2021 – 2023",
+      "gpa": "GPA: 4.0/4.0"
+    },
+    {
+      "institution": "Lahore University of Management Sciences (LUMS)",
+      "degree": "B.S. in Computer Science",
+      "dates": "2016 – 2020",
+      "gpa": "GPA: 3.73/4.0"
+    }
+  ],
+  "awards": [
+    {
+      "year": "2026",
+      "title": "Viterbi Best Dissertation Award Finalist, USC"
+    },
+    {
+      "year": "2026",
+      "title": "ECE Best Research Assistant Award, USC"
+    },
+    {
+      "year": "2025",
+      "title": "Best Community Award, ACM CoNEXT 2025"
+    },
+    {
+      "year": "2025",
+      "title": "MHI Scholar Finalist, ECE Department, USC"
+    },
+    {
+      "year": "2025",
+      "title": "Best Intern Poster Runner-up, SMI Lab, Samsung Research America"
+    },
+    {
+      "year": "2024",
+      "title": "Best Paper Runner-up, ACM CoNEXT 2024"
+    },
+    {
+      "year": "2024",
+      "title": "Best Paper Award, ACM MMSys 2024"
+    }
+  ],
+  "publications": [
+    {
+      "year": "2026",
+      "authors": "Bin Hu, Feng Qian, Ahmad Hassan, Morley Mao, Zhi-Li Zhang",
+      "title": "Predicting Connectivity and Link Performance in Dynamic LEO Satellite Networks",
+      "venue": "ACM HotMobile 2026",
+      "pdf": "/assets/pdf/predictingconnectivity_hotmobile26.pdf",
+      "doi": "https://doi.org/10.1145/3789514.3792058"
+    },
+    {
+      "year": "2025",
+      "authors": "Ahmad Hassan, Wei Ye, Anlan Zhang, Rostand A. K. Fezeu, Jason Carpenter, Ruiyang Zhu, Shuowei Jin, Myungjin Lee, Akshay Jajoo, Morley Mao, Zhi-Li Zhang, Feng Qian",
+      "title": "OPCM: Opportunistic Performance-driven Connectivity Management for 5G/xG Networks",
+      "venue": "ACM CoNEXT 2025",
+      "award": "Best Community Award",
+      "pdf": "/assets/pdf/opcm_conext25.pdf",
+      "doi": "https://doi.org/10.1145/3768970",
+      "project": "/projects/opcm/"
+    },
+    {
+      "year": "2024",
+      "authors": "Ahmad Hassan, Shivang Aggarwal, Mohamed Ibrahim, Puneet Sharma, Feng Qian",
+      "title": "Wixor: Dynamic TDD Policy Adaptation for 5G/xG Networks",
+      "venue": "ACM CoNEXT 2024",
+      "award": "Best Paper Runner-up",
+      "pdf": "/assets/pdf/wixor_conext24.pdf",
+      "doi": "https://doi.org/10.1145/3696395",
+      "project": "/projects/wixor/"
+    },
+    {
+      "year": "2024",
+      "authors": "Wei Ye, Xinyue Hu, Steven Sleder, Anlan Zhang, Udhaya Kumar Dayalan, Ahmad Hassan, Rostand A. K. Fezeu, Akshay Jajoo, Myungjin Lee, Eman Ramadan, Feng Qian, Zhi-Li Zhang",
+      "title": "Dissecting Carrier Aggregation in 5G Networks: Measurement, QoE Implications and Prediction",
+      "venue": "ACM SIGCOMM 2024",
+      "pdf": "/assets/pdf/5gca_sigcomm24.pdf",
+      "doi": "https://doi.org/10.1145/3651890.3672250"
+    },
+    {
+      "year": "2024",
+      "authors": "Anlan Zhang, Chendong Wang, Yuming Hu, Ahmad Hassan, Zejun Zhang, Bo Han, Feng Qian, Shichang Xu",
+      "title": "Habitus: Boosting Mobile Immersive Content Delivery through Full-body Pose Tracking and Multipath Networking",
+      "venue": "USENIX NSDI 2024",
+      "pdf": "/assets/pdf/habitus_nsdi24.pdf",
+      "doi": "https://www.usenix.org/conference/nsdi24/presentation/zhang-anlan"
+    },
+    {
+      "year": "2024",
+      "authors": "Xumiao Zhang, Shuowei Jin, Yi He, Ahmad Hassan, Z. Morley Mao, Feng Qian, Zhi-Li Zhang",
+      "title": "QUIC is not Quick Enough over Fast Internet",
+      "venue": "ACM WWW 2024",
+      "pdf": "/assets/pdf/quic_www24.pdf",
+      "doi": "https://doi.org/10.1145/3589334.3645323"
+    },
+    {
+      "year": "2024",
+      "authors": "Shuowei Jin, Ruiyang Zhu, Ahmad Hassan, Xiao Zhu, Xumiao Zhang, Z. Morley Mao, Feng Qian, Zhi-Li Zhang",
+      "title": "OASIS: Collaborative Neural-Enhanced Mobile Video Streaming",
+      "venue": "ACM MMSys 2024",
+      "award": "Best Paper Award",
+      "pdf": "/assets/pdf/oasis_mmsys24.pdf",
+      "doi": "https://doi.org/10.1145/3625468.3647610"
+    },
+    {
+      "year": "2024",
+      "authors": "Ahmad Hassan, Wei Ye, Anlan Zhang, Jason Carpenter, Ruiyang Zhu, Shuowei Jin, Feng Qian, Z. Morley Mao, Zhi-Li Zhang",
+      "title": "The Case for Boosting Mobile Application QoE via Smart Band Switching in 5G/xG Networks",
+      "venue": "ACM HotMobile 2024",
+      "pdf": "/assets/pdf/bandswitching_hotmobile24.pdf",
+      "doi": "https://doi.org/10.1145/3638550.3641132"
+    },
+    {
+      "year": "2023",
+      "authors": "Rostand A. K. Fezeu, Eman Ramadan, Wei Ye, Benjamin Minneci, Jack Xie, Arvind Narayanan, Ahmad Hassan, Feng Qian, Zhi-Li Zhang, Jaideep Chandrashekar, Myungjin Lee",
+      "title": "An In-Depth Measurement Analysis of 5G mmWave PHY Latency and its Impact on End-to-End Delay",
+      "venue": "PAM 2023",
+      "pdf": "/assets/pdf/5Gmmwavelatency_pam23.pdf"
+    },
+    {
+      "year": "2022",
+      "authors": "Ahmad Hassan, Arvind Narayanan, Anlan Zhang, Wei Ye, Ruiyang Zhu, Shuowei Jin, Jason Carpenter, Z. Morley Mao, Feng Qian, Zhi-Li Zhang",
+      "title": "Vivisecting Mobility Management in 5G Cellular Networks",
+      "venue": "ACM SIGCOMM 2022",
+      "pdf": "/assets/pdf/vivisectingmobility_sigcomm22.pdf",
+      "doi": "https://doi.org/10.1145/3544216.3544217"
+    },
+    {
+      "year": "2022",
+      "authors": "Arvind Narayanan*, Muhammad Iqbal Rochman*, Ahmad Hassan, Bariq S. Firmansyah, Vanlin Sathya, Monisha Ghosh, Feng Qian, Zhi-Li Zhang",
+      "title": "A Comparative Measurement Study of Commercial 5G mmWave Deployments",
+      "venue": "IEEE INFOCOM 2022",
+      "pdf": "/assets/pdf/5Gmmwavebeamanalysis_infocom22.pdf",
+      "doi": "https://doi.org/10.1109/INFOCOM48880.2022.9796693"
+    },
+    {
+      "year": "2021",
+      "authors": "Arvind Narayanan*, Xumiao Zhang*, Ruiyang Zhu, Ahmad Hassan, Shuowei Jin, Xiao Zhu, Xiaoxuan Zhang, Denis Rybkin, Zhengxuan Yang, Zhuoqing Morley Mao, Feng Qian, Zhi-Li Zhang",
+      "title": "A Variegated Look at 5G in the Wild: Performance, Power, and QoE Implications",
+      "venue": "ACM SIGCOMM 2021",
+      "pdf": "/assets/pdf/avariegatedlookat5g_sigcomm21.pdf",
+      "doi": "https://doi.org/10.1145/3452296.3472923"
+    }
+  ],
+  "patents": [
+    {
+      "year": "2025",
+      "title": "Prediction-based RRM Measurement Relaxation for UE Power Saving",
+      "note": "Patent filed (Samsung Research America)"
+    },
+    {
+      "year": "2024",
+      "title": "Proactive Dynamic TDD Scheduling for 5G Networks",
+      "note": "Patent filed (Hewlett Packard Labs)"
+    }
+  ],
+  "service": [
+    {
+      "role": "Program Committee",
+      "venues": "ACM CoNEXT 2025 (Shadow), ACM ImmerCom 2024"
+    },
+    {
+      "role": "Journal Reviewer",
+      "venues": "IEEE/ACM ToN, IEEE TMC, IEEE ComNet, IEEE TNSM"
+    },
+    {
+      "role": "Artifact Evaluation",
+      "venues": "ACM SIGCOMM 2024"
+    }
+  ]
+}
