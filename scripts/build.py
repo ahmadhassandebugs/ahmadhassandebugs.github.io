@@ -48,9 +48,12 @@ for p in sorted((ROOT/'_posts').glob('*.md'),reverse=True):
     meta['display_date']=datetime.date.fromisoformat(meta.get('date', p.stem[:10])[:10]).strftime('%B %d, %Y')
     posts.append((meta,url))
     page(meta['title'],f'<article class="article"><a class="back" href="/blog/">← All writing</a><p class="eyebrow">{meta["display_date"]} · {max(1,round(len(body.split())/200))} min read</p><h1>{esc(meta["title"])}</h1><div class="prose">{markdown(body)}</div></article>','blog/'+slug,'blog')
+cv=load_cv()
+cv_basics=cv['basics']
 writing=''.join(f'<a class="post" href="{u}"><span class="date">{esc(m["display_date"].upper())}</span><div><h3>{esc(m["title"])}</h3><p>{esc(m.get("description",""))}</p></div><span aria-hidden="true">↗</span></a>' for m,u in posts)
+writing_home=''.join(f'<a class="post" href="{u}"><span class="date">{esc(m["display_date"].upper())}</span><div><h3>{esc(m["title"])}</h3><p>{esc(m.get("description",""))}</p></div><span aria-hidden="true">↗</span></a>' for m,u in posts[:3])
 page('Blog','<section class="blog-head"><p class="eyebrow">Notes from the work</p><h1>Writing<span>.</span></h1><p class="lede">Short reflections on engineering, applied AI, and finding my way after a PhD. One idea at a time.</p></section>'+writing,'blog','blog')
-news=[('<time datetime="2026-05">May 2026</time>','Joined <strong>ByteDance</strong> as a Senior Software Engineer on the AI Governance team, working on evaluation and alignment for large vision, language, and multimodal models.')]
+news=[]
 for p in sorted((ROOT/'_news').glob('*.md'),reverse=True):
     m,b=source(p); date=m['date'][:10]; year,month=map(int,date.split('-')[:2]); label=datetime.date(year,month,1).strftime('%b %Y')
     b=re.sub(r'<span[^>]*>(.*?)</span>',r'\1',b,flags=re.S).replace('<br>',' ')
@@ -61,12 +64,55 @@ for entry in re.split(r'\n@',bib)[1:]:
     def field(name):
         m=re.search(r'\b'+name+r'\s*=\s*\{([^}]+)\}',entry); return m[1] if m else ''
     if field('selected')!='true': continue
-    links=' '.join(f'<a href="{esc(url)}">{label} ↗</a>' for label,url in [('Paper','/assets/pdf/'+field('pdf')),('DOI',field('url')),('Project',field('website'))] if url)
+    website=field('website').removeprefix('https://ahmadhassandebugs.github.io')
+    links=' '.join(f'<a href="{esc(url)}">{label} ↗</a>' for label,url in [('Paper','/assets/pdf/'+field('pdf')),('DOI',field('url')),('Project',website)] if url)
     pubs.append(f'<li><span class="venue">{esc(field("abbr"))} {esc(field("year"))}</span><h3>{esc(field("title"))}</h3><p class="authors">{esc(field("author").replace(" and ","; "))}</p><div class="paper-links">{links}</div></li>')
-about='''<section class="intro"><div><p class="eyebrow">Applied AI. System Optimization.</p><h1>Ahmad<br>Hassan<span>.</span></h1><p class="role">Senior Software Engineer @ <a href="https://www.bytedance.com/">ByteDance ↗</a> · Ph.D. in Computer Engineering</p><p class="previous">Previously: Samsung Research · HPE Labs · USC · UMN · LUMS</p><div class="social"><a href="mailto:ahmadhassansandhu@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/ahmadhassandebugs/">LinkedIn ↗</a><a href="https://github.com/ahmadhassandebugs">GitHub ↗</a><a href="https://scholar.google.com/citations?user=2y0cZ1wAAAAJ">Scholar ↗</a></div></div><figure><img src="/assets/img/profile_pic_2.jpg" alt="Ahmad Hassan" width="320" height="380"><figcaption>Engineer. Researcher. Always curious.</figcaption></figure></section><section class="about-text"><p>At ByteDance, I'm on the <strong>AI Governance</strong> team, building algorithms and infrastructure for offline <strong>evaluation</strong> and online <strong>alignment</strong> across risks like <strong>political bias, fairness, and copyright</strong> in large vision, language, and multimodal models. I work across both the <strong>ML/algorithms</strong> side and the <strong>systems/backend</strong> side—and partner closely with policy, legal, data science, data engineering, and quality assurance teams to translate abstract, evolving policies into reliable operational systems.</p><p>Before ByteDance, I earned my Ph.D. in Computer Engineering at USC, advised by Prof. <a href="https://www-users.cse.umn.edu/~fengqian/index.html">Feng Qian</a>, with research internships at <strong>Samsung Research America</strong> and <strong>Hewlett Packard Labs</strong>. My graduate work bridged systems, networking, and machine learning—anchored in large-scale measurements and built to survive real deployment.</p></section>'''
-focus='''<section id="focus"><div class="section-title"><h2>Focus &amp; strengths</h2><span>Present &amp; past</span></div><div class="focus-grid"><div class="focus-item"><span class="focus-kicker">Policy to Production</span><h3>AI Evaluation &amp; Alignment</h3><p>Designing offline evaluation frameworks and online alignment systems for large language, vision, and multimodal models—working across policy, legal, data, and QA partners to turn ambiguous requirements into operational infrastructure.</p></div><div class="focus-item"><span class="focus-kicker">Systems &amp; Performance</span><h3>Backend &amp; System Optimization</h3><p>End-to-end backend engineering and system optimization across the network stack, Linux/kernel paths, distributed systems, and ML pipelines—improving latency, throughput, and efficiency.</p></div><div class="focus-item"><span class="focus-kicker">ML Engineering</span><h3>Applied ML &amp; Inference Serving</h3><p>Strong foundations in ML algorithms, model optimization, and inference serving—turning research ideas and measurement insights into fast, dependable production systems.</p></div></div></section>'''
-page('About',about+focus+'<section id="news"><div class="section-title"><h2>News</h2><span>Milestones & updates</span></div><ul class="news">'+newshtml+'</ul></section><section><div class="section-title"><h2>Writing</h2><a href="/blog/">All posts ↗</a></div>'+writing+'</section><section id="publications"><div class="section-title"><h2>Selected publications</h2><div class="section-links"><a href="/cv/#publications">All publications ↗</a><a href="https://scholar.google.com/citations?user=2y0cZ1wAAAAJ">Google Scholar ↗</a></div></div><ol class="publications">'+''.join(pubs)+'</ol></section>')
-page('CV',render_cv_web(load_cv()),'cv','cv',desc='Curriculum Vitae of Ahmad Hassan — Senior Software Engineer @ ByteDance · Ph.D. in Computer Engineering.')
+profile_links=f'<div class="profile-links"><a href="mailto:{esc(cv_basics["email"])}">Email&nbsp;↗</a><a href="https://www.linkedin.com/in/ahmadhassandebugs/">LinkedIn&nbsp;↗</a><a href="https://scholar.google.com/citations?user=2y0cZ1wAAAAJ">Scholar&nbsp;↗</a></div>'
+about=f'''<section class="intro"><div><p class="eyebrow">Applied AI. System Optimization.</p><h1>Ahmad<br>Hassan<span>.</span></h1><p class="role">Senior Software Engineer @ <a href="https://www.bytedance.com/">ByteDance&nbsp;↗</a></p><p class="degree">Ph.D. in Computer Engineering @ USC</p><p class="previous">Previously: Samsung Research · HPE Labs · UMN · LUMS</p></div><figure class="profile-fig"><img src="/assets/img/profile_pic_2.jpg" alt="Ahmad Hassan" width="320" height="380">{profile_links}</figure></section>'''
+venn_svg='''<div class="venn-wrap"><svg class="venn-svg" viewBox="64 8 432 388" role="img" aria-labelledby="venn-title venn-desc">
+  <title id="venn-title">Intersection of Ahmad Hassan's core strengths</title>
+  <desc id="venn-desc">Three overlapping circles representing Policy to Production, Applied ML, and System Optimization, intersecting at Operational AI Systems.</desc>
+  <defs>
+    <clipPath id="clip-top"><circle cx="280" cy="148" r="128"/></clipPath>
+    <clipPath id="clip-left"><circle cx="206" cy="256" r="128"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip-top)"><g clip-path="url(#clip-left)"><circle cx="354" cy="256" r="128" fill="#1d6558" fill-opacity="0.14"/></g></g>
+  <circle cx="280" cy="148" r="128" fill="#1d6558" fill-opacity="0.045" stroke="#1d6558" stroke-width="1.35" stroke-opacity="0.55"/>
+  <circle cx="206" cy="256" r="128" fill="#202e2b" fill-opacity="0.035" stroke="#202e2b" stroke-width="1.25" stroke-opacity="0.4"/>
+  <circle cx="354" cy="256" r="128" fill="#202e2b" fill-opacity="0.035" stroke="#202e2b" stroke-width="1.25" stroke-opacity="0.4"/>
+  <g text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#202e2b">
+    <text x="280" y="86">Policy to Production</text>
+    <text x="158" y="276">Applied ML</text>
+    <text x="402" y="276">System Optimization</text>
+  </g>
+  <g text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#69716a">
+    <text x="280" y="106">Policy · Legal · Data · QA</text>
+    <text x="280" y="121">Abstract rules → systems</text>
+    <text x="158" y="295">Eval &amp; alignment</text>
+    <text x="158" y="310">LLM · VLM · Multimodal</text>
+    <text x="402" y="295">Offline &amp; online infra</text>
+    <text x="402" y="310">Network &amp; ML systems</text>
+  </g>
+  <circle cx="280" cy="198" r="2.8" fill="#1d6558"/>
+  <g text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1d6558">
+    <text x="280" y="219">Operational</text>
+    <text x="280" y="234">AI Systems</text>
+  </g>
+</svg></div>'''
+pillars='''<div class="pillars"><div class="pillar"><span class="focus-kicker">01 · Cross-Functional</span><h3>Policy to Production</h3><p>Partnering with policy, legal, data science, data engineering, and QA teams to translate evolving rules into measurable systems.</p></div><div class="pillar"><span class="focus-kicker">02 · Modeling &amp; Eval</span><h3>Applied ML &amp; Algorithms</h3><p>Designing offline evaluation benchmarks, online alignment algorithms, and model optimizations for LLMs, VLMs, and multimodal models.</p></div><div class="pillar"><span class="focus-kicker">03 · Systems &amp; Infra</span><h3>Backend &amp; System Optimization</h3><p>Building fast offline pipelines and online services, with deep systems roots across the Linux/network stack and ML infrastructure.</p></div></div>'''
+now_section=f'''<section id="now" class="now-section"><p class="now-lead">At ByteDance, I'm on the <strong>AI Governance</strong> team, building algorithms and backend infrastructure (offline pipelines and online services) for offline <strong>evaluation</strong> and online <strong>alignment</strong> across risks like <strong>political bias, fairness, and copyright</strong> in large vision, language, and multimodal models. I excel at bridging policy, legal, data science, data engineering, and QA teams to turn abstract policies into reliable, operational systems—always happy to chat about AI governance, ML/backend system optimization, or research collaborations; <a href="mailto:{esc(cv_basics["email"])}">reach out</a>.</p><div class="qualities-layout">{venn_svg}{pillars}</div></section>'''
+timeline_items=[
+    ('2023 – 2026','/assets/img/tl-usc.png','USC','University of Southern California','Ph.D. in Computer Engineering','Completed my <a href="/assets/pdf/thesis_ahmad_public.pdf">Ph.D. thesis</a> advised by Prof. <a href="https://www-users.cse.umn.edu/~fengqian/index.html">Feng Qian</a> (4.0 GPA), designing cross-layer networked and ML systems including <a href="/projects/opcm/">OPCM</a> (CoNEXT ’25 Best Community Award) and <a href="/projects/wixor/">Wixor</a> (CoNEXT ’24 Best Paper Runner-up). Named Viterbi Best Dissertation Award Finalist and USC ECE Best Research Assistant.'),
+    ('Summer 2025','/assets/img/tl-samsung.svg','Samsung Research America','Samsung Research America','Research Intern, SMI Lab','Designed prediction-based adaptive RRM measurement relaxation mechanisms for 5G UE power saving—leading to a patent filing and Best Intern Poster Runner-up.'),
+    ('2023 – 2024','/assets/img/tl-hpe.png','Hewlett Packard Enterprise','Hewlett Packard Labs','Associate Research Intern, NDSL','Built <a href="/projects/wixor/">Wixor</a>, a proactive dynamic 5G TDD scheduling and TCP-smoothing system for uplink-intensive workloads integrated with srsRAN—resulting in a patent filing and CoNEXT ’24 Best Paper Runner-up.'),
+    ('2021 – 2023','/assets/img/tl-umn.png','University of Minnesota','University of Minnesota – Twin Cities','M.S. in Computer Science','Started graduate research with Prof. Feng Qian (4.0 GPA), anchored in large-scale real-world 5G measurements and mobility/latency systems (ACM SIGCOMM ’22, IEEE INFOCOM ’22, PAM ’23).'),
+    ('2020','/assets/img/tl-afiniti.png','Afiniti','Afiniti','Data Analyst, AI Production','Worked as a Data Analyst in the AI Production department before starting graduate school.'),
+    ('2016 – 2020','/assets/img/tl-lums.svg','LUMS','LUMS','B.S. in Computer Science','Earned my B.S. in Computer Science at Lahore University of Management Sciences and worked on wireless research at the Zong 4G Lab (2019–2020).'),
+]
+tl_html=''.join(f'<li><span class="tl-date">{esc(d)}</span><div class="tl-logo"><img src="{esc(logo)}" alt="{esc(alt)}" loading="lazy"></div><div class="tl-body"><h3>{esc(org)} <span class="cv-org">· {esc(role)}</span></h3><p>{desc}</p></div></li>' for d,logo,alt,org,role,desc in timeline_items)
+timeline=f'''<section id="timeline"><div class="section-title"><h2>Timeline</h2><a href="/cv/">Full CV &amp; PDF ↗</a></div><ol class="timeline">{tl_html}</ol></section>'''
+page('About',about+now_section+timeline+'<section id="news"><div class="section-title"><h2>News</h2><span>Milestones & updates</span></div><ul class="news">'+newshtml+'</ul></section><section><div class="section-title"><h2>Writing</h2><a href="/blog/">All '+str(len(posts))+' posts ↗</a></div>'+writing_home+'</section><section id="publications"><div class="section-title"><h2>Selected publications</h2><div class="section-links"><a href="/cv/#publications">All publications ↗</a><a href="https://scholar.google.com/citations?user=2y0cZ1wAAAAJ">Google Scholar ↗</a></div></div><ol class="publications">'+''.join(pubs)+'</ol></section>')
+page('CV',render_cv_web(cv),'cv','cv',desc='Curriculum Vitae of Ahmad Hassan — '+cv_basics['headline']+'.')
 def redirect(path, target):
     dest=OUT/path/'index.html'; dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page moved</title><link rel="canonical" href="{esc(target)}"><meta http-equiv="refresh" content="0;url={esc(target)}"><a href="{esc(target)}">Continue to the page</a></html>', encoding='utf-8')

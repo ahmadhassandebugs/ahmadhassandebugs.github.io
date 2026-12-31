@@ -15,7 +15,7 @@ Open http://localhost:8000. The generated `dist/` folder is the deployable site.
 ## Content
 
 - Introduction & Focus areas: `scripts/build.py` (homepage sections).
-- News: `_news/*.md`; May 2026 ByteDance announcement is included by the builder.
+- News: `_news/*.md`.
 - Blog: add dated Markdown files to `_posts/` with title and description front matter; the builder supports paragraphs, headings, links, bold text, lists, and existing HTML.
 - Selected publications: entries marked `selected={true}` in `_bibliography/papers.bib`.
 - CV: edit `_data/cv.json` (single source of truth for both the `/cv/` webpage and the downloadable PDF); run `python3 scripts/build_cv_pdf.py` to regenerate `assets/pdf/ahmad_hassan_cv.pdf` using headless Chrome (no LaTeX or Overleaf required).
