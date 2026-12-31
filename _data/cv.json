@@ -26,6 +26,7 @@
       "role": "Senior Software Engineer, AI Governance",
       "organization": "ByteDance",
       "dates": "May 2026 – Present",
+      "short": "Offline evaluation and online alignment for large vision, language, and multimodal models across political bias, fairness, and copyright.",
       "bullets": [
         "Build algorithms and scalable infrastructure for offline evaluation and online alignment of large vision, language, and multimodal models across political bias, fairness, and copyright risks.",
         "Own end-to-end execution across ML algorithms (evaluation, alignment) and backend infrastructure (offline pipelines and online services), turning evolving governance requirements into deployed systems."
@@ -35,6 +36,7 @@
       "role": "Research Intern, SMI Lab",
       "organization": "Samsung Research America",
       "dates": "Summer 2025",
+      "short": "Prediction-based 5G UE power saving; patent filed, Best Intern Poster Runner-up.",
       "bullets": [
         "Designed prediction-based adaptive RRM measurement relaxation mechanisms for 5G UE power saving; work led to a patent filing and Best Intern Poster Runner-up."
       ]
@@ -43,6 +45,7 @@
       "role": "Graduate Research Assistant",
       "organization": "USC (IMMERSE Lab) & University of Minnesota",
       "dates": "2021 – 2026",
+      "short": "Cross-layer networked and ML systems (OPCM, Wixor); 12 peer-reviewed papers, 3 conference awards, Best Dissertation Finalist.",
       "bullets": [
         "Designed, implemented, and evaluated cross-layer systems combining applied ML, latency/performance optimization, and large-scale real-world measurements across 5G/xG, LEO satellite, and mobile multimedia stacks (e.g., OPCM, Wixor).",
         "Published 12 peer-reviewed papers at ACM SIGCOMM, CoNEXT, USENIX NSDI, WWW, ACM MMSys, IEEE INFOCOM, and HotMobile; earned three conference awards, USC ECE Best Research Assistant Award, and Viterbi Best Dissertation Award Finalist."
@@ -52,6 +55,7 @@
       "role": "Associate Research Intern, NDSL",
       "organization": "Hewlett Packard Labs",
       "dates": "2023 – 2024",
+      "short": "Wixor dynamic 5G TDD scheduling for uplink-intensive workloads; patent filed, ACM CoNEXT 2024 Best Paper Runner-up.",
       "bullets": [
         "Built Wixor, a proactive dynamic 5G TDD scheduling and TCP-smoothing system for latency-sensitive uplink workloads (video analytics, edge perception, live video) integrated with srsRAN; patent filed, ACM CoNEXT 2024 Best Paper Runner-up."
       ]
