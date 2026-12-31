@@ -20,6 +20,11 @@ jobs:
           python-version: '3.13'
       - name: Build static pages
         run: python scripts/build.py
+      - name: Regenerate CV PDF (if Chrome available)
+        run: |
+          if command -v google-chrome >/dev/null 2>&1 || command -v chromium >/dev/null 2>&1; then
+            python scripts/build_cv_pdf.py --out dist/assets/pdf/ahmad_hassan_cv.pdf
+          fi
       - name: Deploy to existing GitHub Pages branch
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
